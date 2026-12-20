@@ -45,5 +45,5 @@ Do not commit Firebase tokens or project secrets.
 
 ## Site structure
 
-- **Prep** (`/` and `/prep`): prevention and first-aid guides, with a flagship choking walkthrough
+- **Prep** (`/` and `/prep`): prevention and first-aid guides, with a flagship choking walkthrough. Each category has Guide, Practice, and Quiz tabs.
 - **Emergency** (`/emergency`): a short “I need help now” triage screen that links into immediate action steps

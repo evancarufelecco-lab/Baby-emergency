@@ -26,6 +26,14 @@ export type QuizQuestion = {
 
 export type AgeGroup = 'infant' | 'toddler'
 
+export type PrepTab = 'guide' | 'practice' | 'quiz'
+
+export type PracticeItem = {
+  id: string
+  title: string
+  watchFor: string
+}
+
 export type EmergencyTopic = {
   slug: string
   title: string
