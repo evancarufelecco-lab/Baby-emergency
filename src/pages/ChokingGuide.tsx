@@ -10,10 +10,7 @@ import {
 import type { AgeGroup } from '../types'
 import { InfantBackBlows } from '../components/illustrations/InfantBackBlows'
 import { InfantChestThrusts } from '../components/illustrations/InfantChestThrusts'
-import {
-  ToddlerAbdominalThrusts,
-  ToddlerBackBlows,
-} from '../components/illustrations/ToddlerChoking'
+import { ToddlerAbdominalThrusts } from '../components/illustrations/ToddlerChoking'
 import { SafeFoodPrep } from '../components/illustrations/SafeFoodPrep'
 import { Walkthrough } from '../components/Walkthrough'
 
@@ -139,7 +136,7 @@ export function ChokingGuide() {
               : 'Children 1 year and older get 5 back blows and 5 abdominal thrusts.'}
           </p>
         </div>
-        <div className="diagram-grid">
+        <div className={age === 'infant' ? 'diagram-grid' : 'diagram-grid diagram-grid-stack'}>
           {age === 'infant' ? (
             <>
               <figure className="diagram-card">
@@ -160,12 +157,13 @@ export function ChokingGuide() {
             </>
           ) : (
             <>
-              <figure className="diagram-card">
-                <ToddlerBackBlows />
-                <figcaption className="figure-caption">
-                  Child leans forward. Strike between the shoulder blades.
-                </figcaption>
-              </figure>
+              <article className="panel">
+                <h3>Back blows</h3>
+                <p className="muted">
+                  Help the child lean forward. Support the chest with one arm and give 5 firm back
+                  blows between the shoulder blades.
+                </p>
+              </article>
               <figure className="diagram-card">
                 <ToddlerAbdominalThrusts />
                 <figcaption className="figure-caption">
