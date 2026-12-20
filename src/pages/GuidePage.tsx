@@ -1,9 +1,12 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { QuizCard } from '../components/QuizCard'
 import { getGuide } from '../data/guides'
+import { getQuiz } from '../data/quizzes'
 
 export function GuidePage() {
   const { slug } = useParams()
   const guide = slug ? getGuide(slug) : undefined
+  const quiz = slug ? getQuiz(slug) : undefined
 
   if (!guide) {
     return <Navigate to="/" replace />
@@ -76,6 +79,8 @@ export function GuidePage() {
           </ul>
         </article>
       </section>
+
+      {quiz ? <QuizCard key={guide.slug} questions={quiz} /> : null}
     </>
   )
 }
