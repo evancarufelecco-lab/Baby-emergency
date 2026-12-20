@@ -577,6 +577,74 @@ h3 {
   border-radius: 0;
 }
 
+.animated-illustration {
+  background: #f6f3ec;
+}
+
+.demo-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 12px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.demo-toggle {
+  min-height: 40px;
+  min-width: 88px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--sage-deep);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-toggle:hover {
+  background: var(--sage-wash);
+  border-color: var(--sage-mid);
+}
+
+.demo-toggle[aria-pressed='true'] {
+  background: var(--sage-soft);
+  border-color: #c9ddd6;
+}
+
+.video-callout {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--sage-wash);
+  border: 1px solid #c9ddd6;
+  border-radius: var(--radius-sm);
+}
+
+.video-callout h3 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.video-callout ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video-callout a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.video-callout a:hover {
+  text-decoration: underline;
+}
+
 .food-prep-card {
   margin: 0;
   max-width: 640px;

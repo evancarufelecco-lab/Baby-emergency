@@ -1,11 +1,14 @@
 import infantBackBlows from '../../assets/illustrations/infant-back-blows.jpg'
-import { IllustrationImage } from './IllustrationImage'
+import infantBackBlowsLoop from '../../assets/illustrations/infant-back-blows-loop.webp'
+import { AnimatedIllustration } from './AnimatedIllustration'
 
 export function InfantBackBlows() {
   return (
-    <IllustrationImage
-      src={infantBackBlows}
+    <AnimatedIllustration
+      animatedSrc={infantBackBlowsLoop}
+      staticSrc={infantBackBlows}
       alt="A seated adult holds an infant face-down along the forearm, with the head lower than the chest, supporting the jaw while giving back blows between the shoulder blades."
+      label="infant back blows demonstration"
     />
   )
 }
