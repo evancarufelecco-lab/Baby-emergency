@@ -7,7 +7,7 @@ export function InfantChestThrusts() {
     <AnimatedIllustration
       animatedSrc={infantChestThrustsLoop}
       staticSrc={infantChestThrusts}
-      alt="A seated adult supports an infant face-up on the thigh with the head lower than the chest, cupping the back of the head and neck, and places two fingers on the center of the chest to give chest thrusts."
+      alt="A seated adult supports an infant face-up between the knees with the head lower than the chest, forearm under the back and hand cupping the back of the head, and places two fingers on the center of the chest to give chest thrusts."
       label="infant chest thrusts demonstration"
     />
   )
