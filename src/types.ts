@@ -16,6 +16,14 @@ export type Guide = {
   notes: string[]
 }
 
+export type QuizQuestion = {
+  prompt: string
+  choices: string[]
+  correctIndex: number
+  explanation: string
+  takeaway: string
+}
+
 export type AgeGroup = 'infant' | 'toddler'
 
 export type EmergencyTopic = {

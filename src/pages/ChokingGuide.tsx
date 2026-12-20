@@ -12,7 +12,9 @@ import { InfantBackBlows } from '../components/illustrations/InfantBackBlows'
 import { InfantChestThrusts } from '../components/illustrations/InfantChestThrusts'
 import { ToddlerAbdominalThrusts } from '../components/illustrations/ToddlerChoking'
 import { SafeFoodPrep } from '../components/illustrations/SafeFoodPrep'
+import { QuizCard } from '../components/QuizCard'
 import { Walkthrough } from '../components/Walkthrough'
+import { quizzes } from '../data/quizzes'
 
 export function ChokingGuide() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -260,6 +262,8 @@ export function ChokingGuide() {
         These steps follow widely taught AHA, Red Cross, and AAP pediatric first-aid guidance.
         Hands-on practice in a certified class is the safest way to learn.
       </p>
+
+      <QuizCard questions={quizzes.choking} />
 
       {walkthrough ? (
         <Walkthrough
