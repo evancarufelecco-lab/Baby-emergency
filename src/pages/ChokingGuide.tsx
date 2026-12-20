@@ -16,6 +16,32 @@ import { QuizCard } from '../components/QuizCard'
 import { Walkthrough } from '../components/Walkthrough'
 import { quizzes } from '../data/quizzes'
 
+const infantOfficialVideos = [
+  {
+    href: 'https://www.youtube.com/watch?v=ShaNuST_58A',
+    label: 'Watch American Red Cross: Responsive Infant Choking (2:14)',
+  },
+  {
+    href: 'https://www.youtube.com/watch?v=NF9oSpXt19c',
+    label: 'Watch American Red Cross: Unresponsive Infant Choking (0:41)',
+  },
+  {
+    href: 'https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking',
+    label: 'Red Cross Infant Choking Reference',
+  },
+]
+
+const toddlerOfficialVideos = [
+  {
+    href: 'https://www.youtube.com/watch?v=FNYRhMQxRIQ',
+    label: 'Watch American Heart Association: Child Choking Demo (4:23)',
+  },
+  {
+    href: 'https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking',
+    label: 'Red Cross Child Choking Reference',
+  },
+]
+
 export function ChokingGuide() {
   const [searchParams, setSearchParams] = useSearchParams()
   const age: AgeGroup = searchParams.get('age') === 'toddler' ? 'toddler' : 'infant'
@@ -30,6 +56,7 @@ export function ChokingGuide() {
   }
   const steps = useMemo(() => stepsForAge(age), [age])
   const ageLabel = age === 'infant' ? 'Infant · under 1 year' : 'Toddler · 1 year and older'
+  const officialVideos = age === 'infant' ? infantOfficialVideos : toddlerOfficialVideos
 
   return (
     <>
@@ -182,6 +209,18 @@ export function ChokingGuide() {
             becomes unresponsive. If you cannot reach around the abdomen, use chest thrusts instead.
           </p>
         ) : null}
+        <aside className="video-callout" aria-labelledby="official-videos-heading">
+          <h3 id="official-videos-heading">Watch official video demonstrations</h3>
+          <ul>
+            {officialVideos.map((video) => (
+              <li key={video.href}>
+                <a href={video.href} target="_blank" rel="noopener noreferrer">
+                  {video.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </section>
 
       <section className="section" aria-labelledby="steps-heading">

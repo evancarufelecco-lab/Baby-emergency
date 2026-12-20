@@ -1,11 +1,14 @@
 import toddlerChoking from '../../assets/illustrations/toddler-choking.jpg'
-import { IllustrationImage } from './IllustrationImage'
+import toddlerChokingLoop from '../../assets/illustrations/toddler-choking-loop.webp'
+import { AnimatedIllustration } from './AnimatedIllustration'
 
 export function ToddlerAbdominalThrusts() {
   return (
-    <IllustrationImage
-      src={toddlerChoking}
+    <AnimatedIllustration
+      animatedSrc={toddlerChokingLoop}
+      staticSrc={toddlerChoking}
       alt="A caregiver kneels behind a standing toddler and places both hands on the abdomen to give abdominal thrusts."
+      label="toddler abdominal thrusts demonstration"
     />
   )
 }
