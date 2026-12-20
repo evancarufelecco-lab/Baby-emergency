@@ -10,7 +10,7 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(js|css|svg|woff2)",
+        "source": "**/*.@(js|css|svg|jpg|jpeg|png|webp|woff2)",
         "headers": [
           {
             "key": "Cache-Control",

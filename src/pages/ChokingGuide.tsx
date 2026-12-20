@@ -145,22 +145,16 @@ export function ChokingGuide() {
               <figure className="diagram-card">
                 <InfantBackBlows />
                 <figcaption className="figure-caption">
-                  <ol>
-                    <li>Sit and rest the supporting forearm on your thigh.</li>
-                    <li>Keep the infant’s head lower than the chest.</li>
-                    <li>Give 5 firm back blows between the shoulder blades.</li>
-                    <li>Support the jaw. Do not squeeze the neck.</li>
-                  </ol>
+                  Sit and rest the supporting forearm on your thigh. Hold the infant face-down with
+                  the head lower than the chest, support the jaw without squeezing the neck, and
+                  give 5 firm back blows between the shoulder blades.
                 </figcaption>
               </figure>
               <figure className="diagram-card">
                 <InfantChestThrusts />
                 <figcaption className="figure-caption">
-                  <ol>
-                    <li>Turn the infant face-up, still supported.</li>
-                    <li>Keep the head lower than the chest.</li>
-                    <li>Place two fingers just below the nipple line and give 5 chest thrusts.</li>
-                  </ol>
+                  Turn the infant face-up, still supported, with the head lower than the chest.
+                  Place two fingers just below the nipple line and give 5 chest thrusts.
                 </figcaption>
               </figure>
             </>
@@ -175,7 +169,8 @@ export function ChokingGuide() {
               <figure className="diagram-card">
                 <ToddlerAbdominalThrusts />
                 <figcaption className="figure-caption">
-                  Stand behind the child. Fist just above the navel, then thrust inward and up.
+                  Kneel behind the toddler. Place a fist just above the navel, then thrust inward
+                  and up.
                 </figcaption>
               </figure>
             </>

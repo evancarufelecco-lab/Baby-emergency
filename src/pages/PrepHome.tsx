@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { guides } from '../data/guides'
 import { Icon } from '../components/Icons'
+import prepHero from '../assets/illustrations/prep-hero.jpg'
 
 function iconForSlug(slug: string) {
   switch (slug) {
@@ -22,23 +23,32 @@ function iconForSlug(slug: string) {
 export function PrepHome() {
   return (
     <>
-      <section className="hero">
-        <div>
+      <section className="hero hero-prep">
+        <div className="hero-prep-copy">
           <p className="eyebrow">Prep</p>
           <h1>Prepare calmly, before you need to.</h1>
           <p className="lede">
             Clear, practical guides for the baby emergencies parents most want to be ready for.
             Start with choking, then review sleep, CPR, fever, injuries, poisoning, and allergies.
           </p>
+          <div className="hero-actions">
+            <Link className="btn" to="/prep/choking">
+              Open the choking guide
+            </Link>
+            <Link className="btn btn-secondary" to="/emergency">
+              I need help now
+            </Link>
+          </div>
         </div>
-        <div className="hero-actions">
-          <Link className="btn" to="/prep/choking">
-            Open the choking guide
-          </Link>
-          <Link className="btn btn-secondary" to="/emergency">
-            I need help now
-          </Link>
-        </div>
+        <figure className="hero-art">
+          <img
+            src={prepHero}
+            alt="A parent sitting on a nursery rug holding a smiling baby, with a safe bare crib and a first-aid kit nearby."
+            width={1152}
+            height={864}
+            decoding="async"
+          />
+        </figure>
       </section>
 
       <section className="section" aria-labelledby="guides-heading">
