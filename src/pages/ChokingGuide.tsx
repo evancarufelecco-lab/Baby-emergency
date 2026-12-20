@@ -12,9 +12,14 @@ import { InfantBackBlows } from '../components/illustrations/InfantBackBlows'
 import { InfantChestThrusts } from '../components/illustrations/InfantChestThrusts'
 import { ToddlerAbdominalThrusts } from '../components/illustrations/ToddlerChoking'
 import { SafeFoodPrep } from '../components/illustrations/SafeFoodPrep'
+import { GuideNextSteps } from '../components/GuideNextSteps'
+import { PracticeChecklist } from '../components/PracticeChecklist'
+import { PrepTabBar } from '../components/PrepTabBar'
 import { QuizCard } from '../components/QuizCard'
 import { Walkthrough } from '../components/Walkthrough'
+import { chokingPracticeForAge } from '../data/practice'
 import { quizzes } from '../data/quizzes'
+import { usePrepTab } from '../hooks/usePrepTab'
 
 const infantOfficialVideos = [
   {
@@ -45,6 +50,7 @@ const toddlerOfficialVideos = [
 export function ChokingGuide() {
   const [searchParams, setSearchParams] = useSearchParams()
   const age: AgeGroup = searchParams.get('age') === 'toddler' ? 'toddler' : 'infant'
+  const { tab, setTab } = usePrepTab()
   const [check, setCheck] = useState<'mild' | 'severe' | null>(null)
   const [walkthrough, setWalkthrough] = useState(false)
 
@@ -57,6 +63,17 @@ export function ChokingGuide() {
   const steps = useMemo(() => stepsForAge(age), [age])
   const ageLabel = age === 'infant' ? 'Infant · under 1 year' : 'Toddler · 1 year and older'
   const officialVideos = age === 'infant' ? infantOfficialVideos : toddlerOfficialVideos
+  const practiceItems = chokingPracticeForAge(age)
+  const ageToggle = (
+    <div className="age-toggle" role="group" aria-label="Age group">
+      <button type="button" aria-pressed={age === 'infant'} onClick={() => setAge('infant')}>
+        Infant · under 1 year
+      </button>
+      <button type="button" aria-pressed={age === 'toddler'} onClick={() => setAge('toddler')}>
+        Toddler · 1 year and older
+      </button>
+    </div>
+  )
 
   return (
     <>
@@ -83,14 +100,16 @@ export function ChokingGuide() {
         </div>
       </section>
 
-      <div className="age-toggle" role="group" aria-label="Age group">
-        <button type="button" aria-pressed={age === 'infant'} onClick={() => setAge('infant')}>
-          Infant · under 1 year
-        </button>
-        <button type="button" aria-pressed={age === 'toddler'} onClick={() => setAge('toddler')}>
-          Toddler · 1 year and older
-        </button>
-      </div>
+      <PrepTabBar tab={tab} onTabChange={setTab} />
+
+      <div
+        className="prep-tab-panel"
+        role="tabpanel"
+        id="prep-panel-guide"
+        aria-labelledby="prep-tab-guide"
+        hidden={tab !== 'guide'}
+      >
+      {ageToggle}
 
       <section className="section" aria-labelledby="check-heading">
         <div className="section-head">
@@ -302,7 +321,28 @@ export function ChokingGuide() {
         Hands-on practice in a certified class is the safest way to learn.
       </p>
 
-      <QuizCard questions={quizzes.choking} />
+        <GuideNextSteps onTabChange={setTab} />
+      </div>
+
+      <div
+        className="prep-tab-panel"
+        role="tabpanel"
+        id="prep-panel-practice"
+        aria-labelledby="prep-tab-practice"
+        hidden={tab !== 'practice'}
+      >
+        <PracticeChecklist key={age} items={practiceItems} ageToggle={ageToggle} />
+      </div>
+
+      <div
+        className="prep-tab-panel"
+        role="tabpanel"
+        id="prep-panel-quiz"
+        aria-labelledby="prep-tab-quiz"
+        hidden={tab !== 'quiz'}
+      >
+        <QuizCard questions={quizzes.choking} />
+      </div>
 
       {walkthrough ? (
         <Walkthrough
